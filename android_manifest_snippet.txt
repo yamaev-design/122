@@ -1,0 +1,7 @@
+<!-- Add these permissions into android/app/src/main/AndroidManifest.xml inside <manifest> -->
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+<!-- Inside <application> tag add if needed -->
+android:requestLegacyExternalStorage="true"
