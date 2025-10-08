@@ -1,0 +1,31 @@
+name: PR Debug Build
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-debug:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.3' # или твоя текущая версия
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload debug APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chesnaya-cena-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
